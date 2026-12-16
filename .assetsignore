@@ -1,0 +1,15 @@
+# Files in the repo that must NOT be served on boomiisgh.com
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+worker.js
+package.json
+package-lock.json
+README.md
+HANDOVER.md
+supabase
+scripts
+marketing

@@ -60,20 +60,19 @@ Do these with the owner present. Each one is a transfer inside the service, so n
 1. Merge the branch `claude/professional-brand-website-dc0fpc` into `main`, using a pull request.
 2. Go to the repo's **Settings → General → Transfer ownership** and enter the owner's GitHub username. Alternatively, add the owner as a collaborator with Admin rights.
 
-### 3. Vercel (hosting)
+### 3. Cloudflare Workers (hosting)
 
-1. The owner creates a Vercel account (Hobby is free; Pro is needed for commercial use by a team).
-2. Go to Project `boomiis-restaurant` → **Settings → General → Transfer project** and pick the owner's team.
-3. Domains, settings and history move with it.
-4. After a GitHub transfer, reconnect the repo under **Settings → Git**.
-5. Set the **Production Branch** to `main`. From then on, every push to `main` goes live.
+The site is served by the Cloudflare Worker **boomis-restaurant**, in the same Cloudflare account as the domain. boomiisgh.com and www.boomiisgh.com are attached to it as custom domains (Workers & Pages → boomis-restaurant → Settings → Domains & Routes).
+
+- **To publish a change:** on any computer with Node.js, in the project folder run `npm install` once, then `npx wrangler login` and `npm run deploy`. The deploy script packs the website into the Worker and uploads it.
+- `worker.js` serves the pages: clean URLs (/menu), the 404 page, www → boomiisgh.com redirect, security headers, and no-index on /admin, /track and /table.
+- Files listed in `.assetsignore` (docs, SQL, scripts, marketing) are never published.
+- Moving the account to the owner covers both the domain and the website (see the next section).
 
 ### 4. Domain (boomiisgh.com on Cloudflare)
 
 - **Option A (easiest):** go to Cloudflare → **Manage Account → Members**, invite the owner as **Super Administrator**, then remove yourself.
-- **Option B:** move the domain into the owner's own Cloudflare account. Cloudflare registrations move between accounts by contacting Cloudflare support, or by transferring the domain out to another registrar and back in. Any copy of the DNS must keep these records:
-  - `A @ 76.76.21.21`, DNS only (grey cloud)
-  - `CNAME www cname.vercel-dns.com`, DNS only (grey cloud)
+- **Option B:** move the domain and the Worker into the owner's own Cloudflare account. Cloudflare registrations move between accounts by contacting Cloudflare support. Then run `npm run deploy` while logged in to the new account and add boomiisgh.com and www.boomiisgh.com as custom domains on the Worker.
 - Turn on **auto-renew** and put the owner's card on file. If the domain expires, the site goes offline.
 - **Email:** `boomiisgh@gmail.com` is the admin login and the Supabase contact. Make sure the owner controls that Gmail account.
 
@@ -117,8 +116,8 @@ Meta charges per conversation (Ghana utility messages are a few US cents each). 
 - [ ] Owner controls boomiisgh@gmail.com
 - [ ] Supabase: owner is Owner; admin password reset; secret keys rotated
 - [ ] GitHub repo transferred or owner added; branch merged to `main`
-- [ ] Vercel project transferred; production branch `main`; boomiisgh.com shows "Valid configuration"
-- [ ] Cloudflare: owner is Super Administrator; auto-renew on
+- [ ] Cloudflare Worker `boomis-restaurant` live on boomiisgh.com and www.boomiisgh.com
+- [ ] Cloudflare: owner is Super Administrator; auto-renew on; old API tokens deleted
 - [ ] Test order placed and tracked, then deleted (see "Clearing test data" below)
 - [ ] Staff shown how to verify a payment and send the WhatsApp update
 

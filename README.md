@@ -3,7 +3,9 @@
 Mobile-first website for BOOMiiS Restaurant, No. 47 Adjiringano Road, East Legon, Accra.
 Live: https://boomiisgh.com
 
-Static site, no build step for hosting:
+Static site hosted on a Cloudflare Worker (`worker.js`, `wrangler.jsonc`). Deploy with `npm install` then
+`npm run deploy` (packs the public files into the Worker with `scripts/build_worker.mjs`, then `wrangler deploy`).
+Files in `.assetsignore` are never published.
 
 - `index.html`, `styles.css`, `main.js`: home page (hero slideshow, dishes, FAQ, reservations, map)
 - `menu.html`, `menu.css`, `menu.js`: full menu with search and WhatsApp ordering

@@ -1,0 +1,13 @@
+{
+  "name": "boomis-restaurant",
+  "private": true,
+  "description": "BOOMiiS Restaurant website (boomiisgh.com), served by a Cloudflare Worker",
+  "scripts": {
+    "build": "node scripts/build_worker.mjs",
+    "dev": "node scripts/build_worker.mjs && wrangler dev",
+    "deploy": "node scripts/build_worker.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

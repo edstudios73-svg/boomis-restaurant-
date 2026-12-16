@@ -1,0 +1,16 @@
+{
+  // BOOMiiS Restaurant on Cloudflare Workers.
+  // Deploy with:  npm run deploy   (packs the site into the Worker, then runs wrangler deploy)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boomis-restaurant",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [
+    { "type": "Data", "globs": ["**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.webp", "**/*.gif", "**/*.ico", "**/*.pdf", "**/*.woff2", "**/*.mp4"], "fallthrough": false }
+  ],
+  "routes": [
+    { "pattern": "boomiisgh.com", "custom_domain": true },
+    { "pattern": "www.boomiisgh.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
